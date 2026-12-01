@@ -2,206 +2,277 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prompt Storager</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prompt Storager</title>
+  <meta name="description" content="A sleek lavender-accented SaaS workspace to store, search, and copy your prompts locally.">
+  <meta property="og:title" content="Prompt Storager">
+  <meta property="og:description" content="A sleek lavender-accented SaaS workspace to store, search, and copy your prompts locally.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem("prompt-storager-theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (stored === "dark" || (!stored && prefersDark)) {
+          document.documentElement.classList.add("dark");
+        } else {
+          document.documentElement.classList.remove("dark");
+        }
+      } catch (_e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="main.css">
 </head>
 
-<style>
-    body {
-        height: 100vh;
-        background-size: cover;
-        background-position: center;
-        background-repeat: no-repeat;
-        font-family: Arial, sans-serif;
-    }
+<body class="min-h-screen flex flex-col bg-[#F8F7FC] dark:bg-[#0C0A14] text-[#171326] dark:text-[#F4F2FA] transition-colors duration-200 selection:bg-[#DDD6FE] selection:text-[#3B0764] dark:selection:bg-[#5B21B6] dark:selection:text-[#F5F3FF]">
 
-    .sub {
-        height: 5vh;
-    }
+  <!-- Subtle Ambient Lavender Glow -->
+  <div aria-hidden="true" class="pointer-events-none fixed inset-x-0 top-0 -z-10 h-[380px] overflow-hidden">
+    <div class="mx-auto h-full max-w-[1280px] bg-[radial-gradient(60%_70%_at_50%_0%,rgba(124,58,237,0.10),rgba(196,181,253,0.04)_48%,transparent_80%)] dark:bg-[radial-gradient(60%_70%_at_50%_0%,rgba(139,92,246,0.16),rgba(109,40,217,0.05)_48%,transparent_80%)]"></div>
+  </div>
 
-    .box {
-        background: #e0e0e0;
-        padding: 30px;
-        border-radius: 15px;
-        width: 350px;
-        text-align: center;
-        box-shadow: rgba(0, 0, 0, 0.25) 0px 54px 55px,
-            rgba(0, 0, 0, 0.12) 0px -12px 30px,
-            rgba(0, 0, 0, 0.12) 0px 4px 6px,
-            rgba(0, 0, 0, 0.17) 0px 12px 13px,
-            rgba(0, 0, 0, 0.09) 0px -3px 5px;
-        margin: auto;
-    }
+  <!-- Top Navigation Bar (Strict 3-Zone Contract) -->
+  <header class="sticky top-0 z-30 h-16 border-b border-[#E5E0F3]/90 dark:border-[#241E3A]/90 bg-[#F8F7FC]/85 dark:bg-[#0C0A14]/85 backdrop-blur-md">
+    <div class="mx-auto flex h-full max-w-[1280px] items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
 
-    .title {
-        text-align: center;
-        margin-top: 20px;
-    }
+      <!-- Zone 1: Brand Wordmark -->
+      <a href="#top" class="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] rounded-lg">
+        <span aria-hidden="true" class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#6D28D9] dark:bg-[#7C3AED] text-white shadow-[0_6px_16px_-4px_rgba(109,40,217,0.45)] transition-transform duration-200 group-hover:scale-[1.04]">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 7h14"/>
+            <path d="M5 12h10"/>
+            <path d="M5 17h14"/>
+          </svg>
+        </span>
+        <span class="font-display text-[17px] font-bold tracking-[-0.025em] text-[#171326] dark:text-[#F4F2FA]">Prompt Storager</span>
+      </a>
 
-    input {
-        padding: 8px 12px;
-        border-radius: 8px;
-        border: 1px solid #ccc;
-        width: 200px;
-    }
+      <!-- Zone 2: Clean Single-Line Navigation Links -->
+      <nav aria-label="Workspace navigation" class="hidden md:flex items-center gap-7 text-sm font-medium text-[#5A5175] dark:text-[#ABA3C4]">
+        <a id="navComposeLink" href="#composerSection" class="py-1 whitespace-nowrap shrink-0 transition-colors duration-150 hover:text-[#6D28D9] dark:hover:text-[#DDD6FE] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] rounded">
+          New Prompt
+        </a>
+        <a id="navLibraryLink" href="#librarySection" class="py-1 whitespace-nowrap shrink-0 transition-colors duration-150 hover:text-[#6D28D9] dark:hover:text-[#DDD6FE] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] rounded">
+          Saved Prompts
+        </a>
+        <a id="navSearchLink" href="#searchInput" class="py-1 whitespace-nowrap shrink-0 transition-colors duration-150 hover:text-[#6D28D9] dark:hover:text-[#DDD6FE] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] rounded">
+          Search Vault
+        </a>
+      </nav>
 
-    .mode-btn {
-        background-image: linear-gradient(#464d55, #25292e);
-        border-radius: 8px;
-        border-width: 0;
-        box-shadow: 0 10px 20px rgba(0, 0, 0, .1), 0 3px 6px rgba(0, 0, 0, .05);
-        color: #fff;
-        cursor: pointer;
-        font-size: 18px;
-        height: 45px;
-        padding: 0 20px;
-        margin-top: 15px;
-    }
-    .footer {
-        margin-top: 5%;
-        font-size: x-large;
-    }
+      <!-- Zone 3: Primary Theme Action -->
+      <div class="flex items-center shrink-0">
+        <button
+          id="themeToggle"
+          type="button"
+          aria-pressed="false"
+          aria-label="Switch to dark mode"
+          class="inline-flex items-center justify-center gap-2 min-h-[40px] px-3.5 py-2 rounded-xl border border-[#DFD8F2] dark:border-[#2B2446] bg-white dark:bg-[#151125] text-sm font-medium text-[#3D3556] dark:text-[#DDD6FE] hover:border-[#C4B5FD] dark:hover:border-[#6D28D9] hover:bg-[#F5F2FD] dark:hover:bg-[#1D1733] transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED]"
+        >
+          <!-- Moon icon (shown in light mode) -->
+          <svg aria-hidden="true" class="h-4 w-4 block dark:hidden text-[#6D28D9]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+          <!-- Sun icon (shown in dark mode) -->
+          <svg aria-hidden="true" class="h-4 w-4 hidden dark:block text-[#C4B5FD]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2"/>
+            <path d="M12 20v2"/>
+            <path d="m4.93 4.93 1.41 1.41"/>
+            <path d="m17.66 17.66 1.41 1.41"/>
+            <path d="M2 12h2"/>
+            <path d="M20 12h2"/>
+            <path d="m6.34 17.66-1.41 1.41"/>
+            <path d="m19.07 4.93-1.41 1.41"/>
+          </svg>
+          <span id="themeToggleLabel">Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
 
-    .results {
-        width: 80%;
-        margin: 30px auto;
-        padding: 15px;
-        border-radius: 12px;
-        background: #f5f5f5;
-        box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 10px;
-    }
+  <!-- Main SaaS Workspace -->
+  <main id="top" class="flex-1 mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8 py-8 sm:py-10 lg:py-12">
 
-    .result-card {
-        background: white;
-        padding: 15px;
-        margin: 10px 0;
-        border-radius: 12px;
-        box-shadow: rgba(0, 0, 0, 0.08) 0px 2px 8px;
-        text-align: left;
-    }
+    <!-- Workspace Header & Search Control Row -->
+    <section class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between pb-8 border-b border-[#E5E0F3] dark:border-[#241E3A]">
+      <div class="max-w-xl">
+        <h1 class="font-display text-3xl sm:text-[34px] font-bold leading-[1.15] tracking-[-0.03em] text-[#171326] dark:text-[#F4F2FA] text-balance">
+          Organize and retrieve your prompts effortlessly
+        </h1>
+        <div class="mt-2.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-[#62597E] dark:text-[#9E95BA]">
+          <span id="totalPromptCount" class="font-mono text-[13px] tabular-nums text-[#5B21B6] dark:text-[#C4B5FD]">0 saved prompts</span>
+          <span aria-hidden="true">·</span>
+          <span>Instant title search</span>
+          <span aria-hidden="true">·</span>
+          <span>Stored locally in your browser</span>
+        </div>
+      </div>
 
-    .result-card h3 {
-        margin: 0;
-        color: #222;
-    }
+      <!-- Elevated Search Bar -->
+      <div class="w-full lg:w-[420px] shrink-0">
+        <label for="searchInput" class="sr-only">Search saved prompts by title</label>
+        <div class="relative flex items-center group">
+          <span aria-hidden="true" class="pointer-events-none absolute left-4 text-[#7E749B] dark:text-[#8E84B0] transition-colors duration-150 group-focus-within:text-[#6D28D9] dark:group-focus-within:text-[#C4B5FD]">
+            <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.3-4.3"/>
+            </svg>
+          </span>
 
-    .result-card p {
-        margin: 5px 0 0;
-        color: #444;
-    }
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search prompts by title..."
+            autocomplete="off"
+            class="w-full min-h-[48px] rounded-xl border border-[#DFD8F2] dark:border-[#2B2446] bg-white dark:bg-[#141122] pl-11 pr-12 py-2.5 text-[15px] text-[#171326] dark:text-[#F4F2FA] placeholder:text-[#8A81A6] dark:placeholder:text-[#7A7199] shadow-[0_2px_10px_-4px_rgba(109,40,217,0.08)] transition-all duration-150 hover:border-[#C4B5FD] dark:hover:border-[#4C3B82] focus:outline-none focus:border-[#7C3AED] dark:focus:border-[#A78BFA] focus:ring-4 focus:ring-[#7C3AED]/12 dark:focus:ring-[#A78BFA]/15"
+          >
 
-    body {
-        margin: 0;
-        padding: 0;
-        height: 100vh;
-        background: linear-gradient(to right, #cfd9df, #e2ebf0);
-    }
-</style>
+          <kbd
+            id="searchKbdHint"
+            aria-hidden="true"
+            class="pointer-events-none absolute right-3.5 hidden sm:inline-flex h-6 min-w-[24px] items-center justify-center rounded-md border border-[#E5E0F3] dark:border-[#2D264A] bg-[#F8F7FC] dark:bg-[#1C1730] px-1.5 font-mono text-[11px] font-medium text-[#766E91] dark:text-[#968DB5]"
+          >/</kbd>
 
-<body>
+          <button
+            id="clearSearchBtn"
+            type="button"
+            aria-label="Clear search"
+            class="hidden absolute right-2.5 h-8 w-8 items-center justify-center rounded-lg text-[#766E91] dark:text-[#968DB5] hover:bg-[#F1ECFE] dark:hover:bg-[#241C40] hover:text-[#5B21B6] dark:hover:text-[#DDD6FE] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED]"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 6 6 18"/>
+              <path d="m6 6 12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
 
-    <div class="main">
-        <div class="title">
-            <h1>Prompt Storager</h1>
-            <div class="search">
-                <h2>🔍 Search:
-                    <input type="text" id="searchInput" placeholder="Search title">
-                </h2>
+    <!-- Asymmetric 2-Column Workspace Canvas -->
+    <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+
+      <!-- Left Column: Prompt Composer -->
+      <section id="composerSection" class="lg:col-span-5 lg:sticky lg:top-24">
+        <div class="rounded-2xl bg-white dark:bg-[#141122] border border-[#E5E0F3] dark:border-[#26203D] p-6 sm:p-7 shadow-[0_14px_40px_-22px_rgba(109,40,217,0.16)] dark:shadow-[0_18px_46px_-22px_rgba(0,0,0,0.65)]">
+          <div class="pb-5 border-b border-[#F0ECFA] dark:border-[#211B36]">
+            <h2 class="font-display text-lg font-semibold tracking-[-0.015em] text-[#171326] dark:text-[#F4F2FA]">
+              New Prompt
+            </h2>
+            <p class="mt-1 text-sm text-[#62597E] dark:text-[#9E95BA]">
+              Give your prompt a memorable title and save it to your local library.
+            </p>
+          </div>
+
+          <div class="mt-5 space-y-5">
+            <!-- Title Input -->
+            <div>
+              <label for="titleInput" class="block text-sm font-medium text-[#2A2340] dark:text-[#DFD9F2] mb-2">
+                Title
+              </label>
+              <input
+                type="text"
+                id="titleInput"
+                placeholder="Enter Title"
+                class="w-full min-h-[46px] rounded-xl border border-[#DFD8F2] dark:border-[#2B2446] bg-[#FCFBFF] dark:bg-[#0F0C1B] px-4 py-2.5 text-[15px] text-[#171326] dark:text-[#F4F2FA] placeholder:text-[#8E85AA] dark:placeholder:text-[#746B94] transition-all duration-150 hover:border-[#C4B5FD] dark:hover:border-[#4C3B82] focus:outline-none focus:bg-white dark:focus:bg-[#120F20] focus:border-[#7C3AED] dark:focus:border-[#A78BFA] focus:ring-4 focus:ring-[#7C3AED]/12 dark:focus:ring-[#A78BFA]/15"
+              >
             </div>
+
+            <!-- Prompt Input -->
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <label for="promptInput" class="block text-sm font-medium text-[#2A2340] dark:text-[#DFD9F2]">
+                  Prompt
+                </label>
+                <span id="composerStats" class="font-mono text-xs tabular-nums text-[#766E91] dark:text-[#867DA5]">
+                  0 words · 0 chars
+                </span>
+              </div>
+              <textarea
+                id="promptInput"
+                rows="6"
+                placeholder="Enter the prompt"
+                class="w-full rounded-xl border border-[#DFD8F2] dark:border-[#2B2446] bg-[#FCFBFF] dark:bg-[#0F0C1B] px-4 py-3 text-[15px] leading-relaxed text-[#171326] dark:text-[#F4F2FA] placeholder:text-[#8E85AA] dark:placeholder:text-[#746B94] resize-y min-h-[144px] transition-all duration-150 hover:border-[#C4B5FD] dark:hover:border-[#4C3B82] focus:outline-none focus:bg-white dark:focus:bg-[#120F20] focus:border-[#7C3AED] dark:focus:border-[#A78BFA] focus:ring-4 focus:ring-[#7C3AED]/12 dark:focus:ring-[#A78BFA]/15"
+              ></textarea>
+            </div>
+
+            <!-- Accessible Inline Validation Message -->
+            <div
+              id="formFeedback"
+              role="alert"
+              class="hidden items-start gap-2.5 rounded-xl border border-[#F59E0B]/35 bg-[#FFFBEB] dark:bg-[#291E0B]/70 px-3.5 py-2.5 text-sm text-[#92400E] dark:text-[#FCD34D]"
+            >
+              <svg aria-hidden="true" class="h-4 w-4 mt-0.5 shrink-0 text-[#D97706] dark:text-[#FBBF24]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="12" y1="8" x2="12" y2="12"/>
+                <line x1="12" y1="16" x2="12.01" y2="16"/>
+              </svg>
+              <span id="formFeedbackText"></span>
+            </div>
+
+            <!-- Save Button -->
+            <div class="pt-1 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <button
+                type="button"
+                id="saveBtn"
+                class="mode-btn w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-2.5 rounded-xl bg-[#6D28D9] hover:bg-[#5B21B6] active:scale-[0.99] dark:bg-[#7C3AED] dark:hover:bg-[#6D28D9] text-white text-[15px] font-medium shadow-[0_10px_24px_-8px_rgba(109,40,217,0.55)] hover:shadow-[0_14px_28px_-8px_rgba(109,40,217,0.65)] transition-all duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-[#141122]"
+              >
+                <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                  <polyline points="17 21 17 13 7 13 7 21"/>
+                  <polyline points="7 3 7 8 15 8"/>
+                </svg>
+                <span>Save Prompt</span>
+              </button>
+            </div>
+          </div>
         </div>
-    </div>
+      </section>
 
-    <div class="sub"></div>
-
-    <div class="box">
-        <div class="text1">
-            <h2>Title: <input type="text" id="titleInput" placeholder="Enter Title"></h2>
+      <!-- Right Column: Saved Prompts Library -->
+      <section id="librarySection" class="lg:col-span-7">
+        <div class="flex items-baseline justify-between gap-4 pb-4 mb-5 border-b border-[#E5E0F3] dark:border-[#241E3A]">
+          <h2 class="font-display text-lg font-semibold tracking-[-0.015em] text-[#171326] dark:text-[#F4F2FA]">
+            Saved Prompts
+          </h2>
+          <span id="filteredCountSummary" class="font-mono text-xs tabular-nums text-[#766E91] dark:text-[#8E85AE] whitespace-nowrap">
+            0 entries
+          </span>
         </div>
 
-        <div class="text2">
-            <h2>Prompt: <input type="text" id="promptInput" placeholder="Enter the prompt"></h2>
-        </div>
+        <div id="resultList" class="space-y-4"></div>
+      </section>
 
-        <button class="mode-btn" id="saveBtn">Save</button>
     </div>
-    <div class="results">
-        <h2>📌 Saved Prompts</h2>
-        <div id="resultList"></div>
+  </main>
+
+  <!-- Quiet SaaS Footer -->
+  <footer class="mt-auto border-t border-[#E5E0F3] dark:border-[#241E3A] bg-white/50 dark:bg-[#0F0C1A]/60">
+    <div class="mx-auto flex max-w-[1280px] flex-col sm:flex-row items-center justify-between gap-3 px-4 sm:px-6 lg:px-8 py-6 text-sm text-[#62597E] dark:text-[#968DB5]">
+      <span class="font-display font-semibold text-[#2A2340] dark:text-[#DFD9F2]">Prompt Storager</span>
+      <a
+        href="mailto:rifathshifa.mr@gmail.com"
+        class="transition-colors duration-150 hover:text-[#6D28D9] dark:hover:text-[#C4B5FD] underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] rounded"
+      >
+        rifathshifa.mr@gmail.com
+      </a>
     </div>
+  </footer>
 
-    <center>
-        <footer class="footer">rifathshifa.mr@gmail.com</footer>
-    </center>
-    <script>
-        const saveBtn = document.getElementById("saveBtn");
-        const titleInput = document.getElementById("titleInput");
-        const promptInput = document.getElementById("promptInput");
+  <!-- Non-blocking Toast Feedback Region -->
+  <div
+    id="toastContainer"
+    aria-live="polite"
+    class="pointer-events-none fixed bottom-5 right-5 z-50 flex flex-col items-end gap-2.5 max-w-[calc(100vw-2.5rem)]"
+  ></div>
 
-        const searchInput = document.getElementById("searchInput");
-        const enterBtn = document.getElementById("enterBtn");
-        const resultList = document.getElementById("resultList");
-        function getPrompts() {
-            return JSON.parse(localStorage.getItem("prompts")) || [];
-        }
-        function savePrompts(prompts) {
-            localStorage.setItem("prompts", JSON.stringify(prompts));
-        }
-        function displayPrompts(filterText = "") {
-            const prompts = getPrompts();
-            resultList.innerHTML = "";
-
-            const filtered = prompts.filter(item =>
-                item.title.toLowerCase().includes(filterText.toLowerCase())
-            );
-            const sortedResults = [...filtered];
-
-            if (sortedResults.length === 0) {
-                resultList.innerHTML = "<p> No matching prompts found</p>";
-                return;
-            }
-
-            sortedResults.forEach(item => {
-                const div = document.createElement("div");
-                div.classList.add("result-card");
-
-                div.innerHTML = `
-                    <h3>📌 ${item.title}</h3>
-                    <p>📝 ${item.prompt}</p>
-                `;
-
-                resultList.appendChild(div);
-            });
-        }
-        saveBtn.addEventListener("click", function () {
-            const title = titleInput.value.trim();
-            const prompt = promptInput.value.trim();
-
-            if (title === "" || prompt === "") {
-                alert("⚠️ Please enter both Title and Prompt before saving!");
-                return;
-            }
-
-            const prompts = getPrompts();
-
-            prompts.push({ title: title, prompt: prompt });
-
-            savePrompts(prompts);
-
-            alert("✅ Saved Successfully!");
-
-            titleInput.value = "";
-            promptInput.value = "";
-
-            displayPrompts(searchInput.value);
-        });
-        searchInput.addEventListener("input", function () {
-            displayPrompts(searchInput.value);
-        });
-        window.onload = function () {
-            displayPrompts();
-        };
-    </script>
-
+  <script src="main.js" defer></script>
 </body>
+
 </html>
